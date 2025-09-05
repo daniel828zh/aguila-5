@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pollo Frito — Sabor Exótico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071422; /* deep midnight teal */
+      --accent:#FF6B35; /* coral */
+      --gold:#FFD166; /* warm gold */
+      --card:#0E2A36;
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.6);
+    }
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial;background:linear-gradient(180deg,var(--bg) 0%, #05202A 60%, #021216 100%);color:#fff}
+    /* page layout */
+    .wrap{max-width:1200px;margin:32px auto;padding:24px;}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .logo h1{font-family:Pacifico, cursive;margin:0;font-size:20px;letter-spacing:0.6px}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:24px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:28px;backdrop-filter: blur(6px);box-shadow:0 12px 40px rgba(2,8,10,0.6)}
+    .tag{display:inline-block;padding:8px 14px;background:var(--gold);color:#071422;border-radius:999px;font-weight:800;letter-spacing:0.6px}
+    .headline{font-size:42px;margin:18px 0 8px;line-height:1}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .cta{display:inline-block;padding:12px 20px;background:var(--accent);border-radius:12px;color:white;text-decoration:none;font-weight:800;box-shadow:0 8px 30px rgba(255,107,53,0.16)}
+
+    /* photo stack */
+    .photos{position:relative;height:420px;border-radius:18px;overflow:visible}
+    .photos img{position:absolute;border-radius:14px;width:320px;height:220px;object-fit:cover;box-shadow:0 18px 40px rgba(2,8,10,0.6);transform-origin:center}
+    .p1{top:10px;left:40px;transform:rotate(-8deg);}
+    .p2{top:110px;left:130px;transform:rotate(6deg);width:360px;height:260px}
+    .p3{top:250px;left:20px;transform:rotate(-4deg);width:300px;height:200px}
+
+    /* diagonal menu strip */
+    .menu-strip{margin-top:36px;display:flex;gap:12px;overflow:hidden}
+    .menu-item{flex:1;background:linear-gradient(135deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;transform:skewX(-10deg);}
+    .menu-item > div{transform:skewX(10deg)}
+    .menu-item h3{margin:0 0 6px}
+    .price{font-weight:800;color:var(--gold)}
+
+    /* exotic section */
+    .exotic{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:14px}
+    .card h4{margin:8px 0}
+
+    /* floating clouds with praise lines */
+    .sky{position:fixed;left:0;right:0;top:10vh;height:240px;pointer-events:none;z-index:20}
+    .cloud{position:absolute;display:flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:50px;background:rgba(255,255,255,0.12);backdrop-filter: blur(4px);box-shadow:0 12px 30px rgba(2,8,10,0.4);white-space:nowrap;font-weight:700}
+    .cloud span{color:#021216}
+    .c1{left:-20%;top:10%;animation:floatCloud 22s linear infinite}
+    .c2{left:10%;top:40%;animation:floatCloud 26s linear infinite;animation-delay:3s}
+    .c3{left:60%;top:6%;animation:floatCloud 28s linear infinite;animation-delay:1s}
+    .c4{left:85%;top:50%;animation:floatCloud 24s linear infinite;animation-delay:6s}
+    @keyframes floatCloud{0%{transform:translateX(0)}50%{transform:translateX(28vw)}100%{transform:translateX(-120vw)}}
+
+    /* footer */
+    footer{margin-top:60px;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:space-between}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .photos{height:320px}
+      .p2{left:70px;width:320px;height:220px}
+    }
+
+    @media (max-width:520px){
+      header{flex-direction:column;align-items:flex-start}
+      .logo .mark{width:52px;height:52px}
+      .headline{font-size:30px}
+      .menu-strip{flex-direction:column}
+      .sky{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="cloud c1"><span>Crujiente que enamora</span></div>
+    <div class="cloud c2"><span>Sazon único — secreto familiar</span></div>
+    <div class="cloud c3"><span>Hecho con amor y especias exóticas</span></div>
+    <div class="cloud c4"><span>Perfecto para compartir</span></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">🍗</div>
+        <div>
+          <h1>Pollo Aurora</h1>
+          <div style="font-size:12px;color:var(--muted)">Sabor exótico y crujiente</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menú</a>
+        <a href="#exotic">Exótico</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="tag">OFERTA DEL DÍA</div>
+        <h2 class="headline">Pollo frito con sazón del mundo</h2>
+        <p class="lead">Crujiente por fuera, jugoso por dentro. Mezclamos especias de 4 continentes para crear una experiencia que no se parece a nada conocido.</p>
+        <p><a class="cta" href="#contact">Ordena ahora</a></p>
+
+        <div class="menu-strip" id="menu">
+          <div class="menu-item"><div><h3>Combo Aurora</h3><p class="price">$12.500</p><p class="lead">Alitas + papas + bebida</p></div></div>
+          <div class="menu-item"><div><h3>Bucket Familiar</h3><p class="price">$32.000</p><p class="lead">10 piezas, salsa artesanal</p></div></div>
+          <div class="menu-item"><div><h3>Piqueo Deluxe</h3><p class="price">$18.000</p><p class="lead">Tiras crujientes + dip picante</p></div></div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="font-size:13px;color:var(--muted)">Envío rápido a tu barrio</div>
+          <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;font-weight:700">⭐ 4.9 (2.1k)</div>
+        </div>
+      </div>
+
+      <aside class="photos" aria-hidden="false">
+        <img class="p1" src="https://st.depositphotos.com/1005891/2309/i/450/depositphotos_23093506-stock-photo-fried-chicken-on-square-white.jpg" alt="Pollo frito en plato blanco">
+        <img class="p2" src="https://manfaatcara.com/wp-content/uploads/2021/08/fried-chicken-1.jpg" alt="Pollo frito 2">
+        <img class="p3" src="https://st2.depositphotos.com/1005891/5488/i/450/depositphotos_54882183-stock-photo-fried-chicken-on-square-black.jpg" alt="Pollo frito en fondo oscuro">
+      </aside>
+    </section>
+
+    <section class="exotic" id="exotic">
+      <div class="card">
+        <h4>¿Por qué es tan distinto?</h4>
+        <p class="lead">Usamos una mezcla de especias tostadas, huellas de cítricos en la marinada y una doble fritura a temperatura controlada. Resultado: costra crujiente y corazón jugoso.</p>
+        <ul style="color:var(--muted);margin-top:8px">
+          <li>Marinado 12 horas con toques cítricos y hierbas</li>
+          <li>Empanizado con harina especial y semillas tostadas</li>
+          <li>Salsas caseras: miel chile, ajo-lima y yogurt especiado</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Promoción exótica</h4>
+        <p class="lead">Prueba el "Bucket Aurora" y recibe una salsa exclusiva gratis la primera semana.</p>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <div style="flex:1">
+            <strong>Horario:</strong> Lun-Dom 11:00 - 22:00<br>
+            <strong>Tel/WhatsApp:</strong> +57 300 000 0000
+          </div>
+          <div style="text-align:right"><a class="cta" href="#contact">Pide ya</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <strong>Pollo Aurora</strong><br>
+        Calle Falsa 123 — Tu barrio • Bogotá
+      </div>
+      <div style="text-align:right;color:var(--muted)">
+        <div>Síguenos en redes para ofertas y recetas secretas</div>
+        <div style="margin-top:8px">Correo: hola@polloaurora.example</div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
